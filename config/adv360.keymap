@@ -31,6 +31,7 @@
 #define SCROLL_R   12
 #define SLOW_SPEED 13
 #define FAST_SPEED 14
+#define GREEK      15
 
 /* Short aliases so that every layer fits a grid of 10 columns per key */
 #define ___       &trans
@@ -71,6 +72,8 @@
 #define SCR_Q     &lth SCROLL_R Q
 #define MOU_J     &lth MOUSE_R J
 #define CUR_K     &lth CURSOR_R K
+#define GRK_X     &lth GREEK X
+#define GRK_B     &lth GREEK B
 #define CUR_M     &lth CURSOR_L M
 #define MOU_W     &lth MOUSE_L W
 #define SCR_V     &lth SCROLL_L V
@@ -92,6 +95,36 @@
 #define MV_UR     &mmv (MOVE_UP | MOVE_RIGHT)
 #define MV_DL     &mmv (MOVE_DOWN | MOVE_LEFT)
 #define MV_DR     &mmv (MOVE_DOWN | MOVE_RIGHT)
+/* Greek layer: converted to Greek letters by Hammerspoon (see greek-layer-ja.md) */
+/* Both GUI + both CTRL + RSHIFT + LALT: no app shortcut uses them, and nobody can
+ * type them by hand. LSHIFT (home row o / n) makes a capital letter */
+#define GRK(key)  LG(RG(LC(RC(RS(LA(key))))))
+#define GR_P      &kp GRK(P)
+#define GR_Y      &kp GRK(Y)
+#define GR_F      &kp GRK(F)
+#define GR_G      &kp GRK(G)
+#define GR_C      &kp GRK(C)
+#define GR_R      &kp GRK(R)
+#define GR_L      &kp GRK(L)
+#define GR_A      &kp GRK(A)
+#define GR_O      &hm LSHFT GRK(O)
+#define GR_E      &kp GRK(E)
+#define GR_U      &kp GRK(U)
+#define GR_I      &kp GRK(I)
+#define GR_D      &kp GRK(D)
+#define GR_H      &kp GRK(H)
+#define GR_T      &kp GRK(T)
+#define GR_N      &hm LSHFT GRK(N)
+#define GR_S      &kp GRK(S)
+#define GR_Q      &kp GRK(Q)
+#define GR_J      &kp GRK(J)
+#define GR_K      &kp GRK(K)
+#define GR_X      &kp GRK(X)
+#define GR_B      &kp GRK(B)
+#define GR_M      &kp GRK(M)
+#define GR_W      &kp GRK(W)
+#define GR_V      &kp GRK(V)
+#define GR_Z      &kp GRK(Z)
 /* Layer locks */
 #define TOG_CUR_L &tog CURSOR_L
 #define TOG_CUR_R &tog CURSOR_R
@@ -99,6 +132,7 @@
 #define TOG_MOU_R &tog MOUSE_R
 #define TOG_SCR_L &tog SCROLL_L
 #define TOG_SCR_R &tog SCROLL_R
+#define TOG_GRK   &tog GREEK
 /* Keypad */
 #define K_NUM     &kp KP_NUM
 #define K_EQL     &kp KP_EQUAL
@@ -182,7 +216,7 @@
         &kp EQUAL &kp N1    RALT_S_2  &kp N3    &kp N4    &kp N5    TOG_KP                                                                &mo MOD   &kp N6    &kp N7    &kp N8    RALT_S_9  &kp N0    &kp MINUS
         &kp TAB   G_A_APOS  RALT_COMM RCTL_DOT  RGUI_P    CTL_Y     XXX                                                                   XXX       CTL_F     RGUI_G    RCTL_C    RALT_R    G_A_L     &kp SLASH
         &kp ESC   GUI_A     SFT_O     ALT_E     CTL_U     UTIL_I    XXX                 CTL_EISU  &td_lalt  &kp LALT  CTL_KANA            XXX       UTIL_D    CTL_H     ALT_T     SFT_N     GUI_S     &kp BSLH
-        &kp LSHFT &kp SEMI  SCR_Q     MOU_J     CUR_K     &kp X                                   GUI_HOME  GUI_PGUP                                &kp B     CUR_M     MOU_W     SCR_V     &kp Z     &kp RSHFT
+        &kp LSHFT &kp SEMI  SCR_Q     MOU_J     CUR_K     GRK_X                                   GUI_HOME  GUI_PGUP                                GRK_B     CUR_M     MOU_W     SCR_V     &kp Z     &kp RSHFT
         &mo FN    &kp GRAVE &kp CAPS  &kp LEFT  &kp RIGHT                     &kp BSPC  &kp DEL   &kp END   &kp PG_DN &kp ENTER &kp SPACE                     &kp UP    &kp DOWN  &kp LBKT  &kp RBKT  &mo FN
       >;
     };
@@ -268,7 +302,7 @@
         ___       ___       ___       ___       ___       ___       ___                                                                   ___       ___       ___       ___       ___       ___       ___
         ___       ___       ___       &kp ESC   ___       ___       ___                                                                   ___       ___       ___       ___       ___       ___       ___
         ___       ___       ___       KANA      ___       ___       ___                 ___       ___       ___       ___                 ___       ___       ___       EISU      ___       ___       ___
-        ___       ___       TOG_SCR_R TOG_MOU_R TOG_CUR_R ___                                     ___       ___                                     ___       TOG_CUR_L TOG_MOU_L TOG_SCR_L ___       ___
+        ___       ___       TOG_SCR_R TOG_MOU_R TOG_CUR_R TOG_GRK                                 ___       ___                                     TOG_GRK   TOG_CUR_L TOG_MOU_L TOG_SCR_L ___       ___
         ___       ___       ___       ___       ___                           ___       ___       ___       ___       ___       ___                           ___       ___       ___       ___       ___
       >;
     };
@@ -374,6 +408,19 @@
         ___       ___       ___       ___       ___       ___       XXX                 ___       ___       ___       ___                 XXX       ___       ___       ___       ___       ___       ___
         ___       ___       ___       ___       ___       ___                                     ___       ___                                     ___       ___       ___       ___       ___       ___
         &mo FN    ___       ___       ___       ___                           ___       ___       ___       ___       ___       ___                           ___       ___       ___       ___       &mo FN
+      >;
+    };
+    /* layer 15 -- BLUE, GREEN */
+    /* hold Dvorak x / b, letters = Greek (home row o / n = shift),
+     * leave the lock with Esc. Keys with other hold mods are plain &kp */
+    greek_layer {
+      display-name = "Greek";
+      bindings = <
+        ___       ___       &kp N2    ___       ___       ___       ___                                                                   ___       ___       ___       ___       &kp N9    ___       ___
+        ___       &kp APOS  &kp COMMA &kp DOT   GR_P      GR_Y      ___                                                                   ___       GR_F      GR_G      GR_C      GR_R      GR_L      ___
+        TOG_GRK   GR_A      GR_O      GR_E      GR_U      GR_I      ___                 ___       ___       ___       ___                 ___       GR_D      GR_H      GR_T      GR_N      GR_S      ___
+        ___       ___       GR_Q      GR_J      GR_K      GR_X                                    ___       ___                                     GR_B      GR_M      GR_W      GR_V      GR_Z      &kp LSHFT
+        ___       ___       ___       ___       ___                           ___       ___       ___       ___       ___       ___                           ___       ___       ___       ___       ___
       >;
     };
   };
