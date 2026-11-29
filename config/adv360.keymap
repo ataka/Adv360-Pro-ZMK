@@ -83,15 +83,15 @@
 #define MV_D      &mmv MOVE_DOWN
 #define MV_L      &mmv MOVE_LEFT
 #define MV_R      &mmv MOVE_RIGHT
+#define SC_U      &msc SCRL_UP
+#define SC_D      &msc SCRL_DOWN
+#define SC_L      &msc SCRL_LEFT
+#define SC_R      &msc SCRL_RIGHT
 /* Diagonal mouse moves (X and Y are encoded in separate bits) */
 #define MV_UL     &mmv (MOVE_UP | MOVE_LEFT)
 #define MV_UR     &mmv (MOVE_UP | MOVE_RIGHT)
 #define MV_DL     &mmv (MOVE_DOWN | MOVE_LEFT)
 #define MV_DR     &mmv (MOVE_DOWN | MOVE_RIGHT)
-#define SC_U      &msc SCRL_UP
-#define SC_D      &msc SCRL_DOWN
-#define SC_L      &msc SCRL_LEFT
-#define SC_R      &msc SCRL_RIGHT
 /* Layer locks */
 #define TOG_CUR_L &tog CURSOR_L
 #define TOG_CUR_R &tog CURSOR_R
