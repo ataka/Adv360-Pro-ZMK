@@ -68,12 +68,12 @@
 #define ALT_T     &hm LALT T
 #define SFT_N     &hm LSHFT N
 #define GUI_S     &hm LGUI S
-#define CUR_SEMI  &lth CURSOR_R SEMI
 #define SCR_Q     &lth SCROLL_R Q
 #define MOU_J     &lth MOUSE_R J
+#define CUR_K     &lth CURSOR_R K
+#define CUR_M     &lth CURSOR_L M
 #define MOU_W     &lth MOUSE_L W
 #define SCR_V     &lth SCROLL_L V
-#define CUR_Z     &lth CURSOR_L Z
 /* Mouse and scroll layers */
 #define SLOW      &mo SLOW_SPEED
 #define FAST      &mo FAST_SPEED
@@ -182,7 +182,7 @@
         &kp EQUAL &kp N1    RALT_S_2  &kp N3    &kp N4    &kp N5    TOG_KP                                                                &mo MOD   &kp N6    &kp N7    &kp N8    RALT_S_9  &kp N0    &kp MINUS
         &kp TAB   G_A_APOS  RALT_COMM RCTL_DOT  RGUI_P    CTL_Y     XXX                                                                   XXX       CTL_F     RGUI_G    RCTL_C    RALT_R    G_A_L     &kp SLASH
         &kp ESC   GUI_A     SFT_O     ALT_E     CTL_U     UTIL_I    XXX                 CTL_EISU  &td_lalt  &kp LALT  CTL_KANA            XXX       UTIL_D    CTL_H     ALT_T     SFT_N     GUI_S     &kp BSLH
-        &kp LSHFT CUR_SEMI  SCR_Q     MOU_J     &kp K     &kp X                                   GUI_HOME  GUI_PGUP                                &kp B     &kp M     MOU_W     SCR_V     CUR_Z     &kp RSHFT
+        &kp LSHFT &kp SEMI  SCR_Q     MOU_J     CUR_K     &kp X                                   GUI_HOME  GUI_PGUP                                &kp B     CUR_M     MOU_W     SCR_V     &kp Z     &kp RSHFT
         &mo FN    &kp GRAVE &kp CAPS  &kp LEFT  &kp RIGHT                     &kp BSPC  &kp DEL   &kp END   &kp PG_DN &kp ENTER &kp SPACE                     &kp UP    &kp DOWN  &kp LBKT  &kp RBKT  &mo FN
       >;
     };
@@ -268,12 +268,12 @@
         ___       ___       ___       ___       ___       ___       ___                                                                   ___       ___       ___       ___       ___       ___       ___
         ___       ___       ___       &kp ESC   ___       ___       ___                                                                   ___       ___       ___       ___       ___       ___       ___
         ___       ___       ___       KANA      ___       ___       ___                 ___       ___       ___       ___                 ___       ___       ___       EISU      ___       ___       ___
-        ___       TOG_CUR_R TOG_SCR_R TOG_MOU_R ___       ___                                     ___       ___                                     ___       ___       TOG_MOU_L TOG_SCR_L TOG_CUR_L ___
+        ___       ___       TOG_SCR_R TOG_MOU_R TOG_CUR_R ___                                     ___       ___                                     ___       TOG_CUR_L TOG_MOU_L TOG_SCR_L ___       ___
         ___       ___       ___       ___       ___                           ___       ___       ___       ___       ___       ___                           ___       ___       ___       ___       ___
       >;
     };
     /* layer 7 -- YELLOW, YELLOW */
-    /* hold Dvorak z, right h t n s = mods, v w = gui / shift,
+    /* hold Dvorak m, right h t n s = mods, w v = shift / ctrl,
      * left . / o e u = arrows */
     cursor_l_layer {
       display-name = "Cursor L";
@@ -281,12 +281,12 @@
         ___       ___       ___       ___       ___       ___       ___                                                                   ___       ___       ___       ___       ___       ___       ___
         ___       ___       ___       &kp UP    ___       ___       ___                                                                   ___       ___       ___       ___       ___       ___       ___
         TOG_CUR_L ___       &kp LEFT  &kp DOWN  &kp RIGHT ___       ___                 ___       ___       ___       ___                 ___       ___       &kp LCTRL &kp LALT  &kp LSHFT &kp LGUI  ___
-        ___       ___       ___       ___       ___       ___                                     ___       ___                                     ___       ___       &kp LSHFT &kp LGUI  TOG_CUR_L ___
+        ___       ___       ___       ___       ___       ___                                     ___       ___                                     ___       TOG_CUR_L &kp LSHFT &kp LCTRL ___       ___
         ___       ___       ___       ___       ___                           ___       ___       ___       ___       ___       ___                           ___       ___       ___       ___       ___
       >;
     };
     /* layer 8 -- WHITE, BLUE */
-    /* hold Dvorak ;, left a o e u = mods, q j = gui / shift,
+    /* hold Dvorak k, left a o e u = mods, j q = shift / ctrl,
      * right c / h t n = arrows */
     cursor_r_layer {
       display-name = "Cursor R";
@@ -294,7 +294,7 @@
         ___       ___       ___       ___       ___       ___       ___                                                                   ___       ___       ___       ___       ___       ___       ___
         ___       ___       ___       ___       ___       ___       ___                                                                   ___       ___       ___       &kp UP    ___       ___       ___
         TOG_CUR_R &kp LGUI  &kp LSHFT &kp LALT  &kp LCTRL ___       ___                 ___       ___       ___       ___                 ___       ___       &kp LEFT  &kp DOWN  &kp RIGHT ___       ___
-        ___       TOG_CUR_R &kp LGUI  &kp LSHFT ___       ___                                     ___       ___                                     ___       ___       ___       ___       ___       ___
+        ___       ___       &kp LCTRL &kp LSHFT TOG_CUR_R ___                                     ___       ___                                     ___       ___       ___       ___       ___       ___
         ___       ___       ___       ___       ___                           ___       ___       ___       ___       ___       ___                           ___       ___       ___       ___       ___
       >;
     };
